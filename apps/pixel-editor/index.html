@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>픽셀아트 에디터</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-pixel-editor">
+  <header class="header">
+    <h1>픽셀아트 에디터</h1>
+    <p class="instructions">클릭 또는 드래그해서 16x16 그림을 그려보세요</p>
+  </header>
+
+  <div class="toolbar">
+    <div class="palette" id="palette">
+      <button class="swatch active" data-color="#000000" style="background:#000000" aria-label="검정"></button>
+      <button class="swatch" data-color="#ffffff" style="background:#ffffff" aria-label="흰색"></button>
+      <button class="swatch" data-color="#888888" style="background:#888888" aria-label="회색"></button>
+      <button class="swatch" data-color="#e53935" style="background:#e53935" aria-label="빨강"></button>
+      <button class="swatch" data-color="#fb8c00" style="background:#fb8c00" aria-label="주황"></button>
+      <button class="swatch" data-color="#fdd835" style="background:#fdd835" aria-label="노랑"></button>
+      <button class="swatch" data-color="#43a047" style="background:#43a047" aria-label="초록"></button>
+      <button class="swatch" data-color="#1e88e5" style="background:#1e88e5" aria-label="파랑"></button>
+      <button class="swatch" data-color="#3949ab" style="background:#3949ab" aria-label="남색"></button>
+      <button class="swatch" data-color="#8e24aa" style="background:#8e24aa" aria-label="보라"></button>
+      <button class="swatch" data-color="#6d4c41" style="background:#6d4c41" aria-label="갈색"></button>
+      <button class="swatch" data-color="#ffccbc" style="background:#ffccbc" aria-label="살구색"></button>
+      <label class="custom-color-label" title="커스텀 색상">
+        <input type="color" id="custom-color" value="#000000">
+      </label>
+    </div>
+
+    <div class="tools">
+      <button id="tool-pen" class="tool-btn active" data-tool="pen">펜</button>
+      <button id="tool-eraser" class="tool-btn" data-tool="eraser">지우개</button>
+      <button id="clear-btn" class="tool-btn danger">전체 지우기</button>
+    </div>
+  </div>
+
+  <div class="grid-wrap">
+    <div class="pixel-grid" id="pixel-grid"></div>
+  </div>
+
+  <div class="export-row">
+    <label for="scale-select">저장 크기</label>
+    <select id="scale-select">
+      <option value="1">16x16 (원본)</option>
+      <option value="10" selected>160x160 (10배)</option>
+      <option value="20">320x320 (20배)</option>
+    </select>
+    <button id="save-btn" class="save-btn">PNG로 저장</button>
+  </div>
+
+  <canvas id="export-canvas" hidden></canvas>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
