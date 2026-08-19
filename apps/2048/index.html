@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>2048</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-2048">
+  <header class="header">
+    <h1>2048</h1>
+    <div class="score-board">
+      <div class="score-box">
+        <span class="label">SCORE</span>
+        <span class="value" id="score">0</span>
+      </div>
+      <div class="score-box">
+        <span class="label">BEST</span>
+        <span class="value" id="best">0</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="controls-row">
+    <p class="instructions">방향키 또는 스와이프로 이동하세요</p>
+    <button id="restart-btn" class="restart-btn">새 게임</button>
+  </div>
+
+  <div class="board-wrap" id="board-wrap">
+    <div class="grid-background" id="grid-background"></div>
+    <div class="tile-container" id="tile-container"></div>
+    <div class="overlay" id="overlay" hidden>
+      <p id="overlay-message"></p>
+      <button id="overlay-btn">다시 시작</button>
+    </div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

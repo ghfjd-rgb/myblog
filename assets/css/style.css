@@ -175,6 +175,49 @@ main.wrap {
   font-size: 1.2rem;
 }
 
+/* 미니 웹앱 섹션 */
+.apps-section {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+.section-title {
+  font-size: 1.1rem;
+  margin: 0 0 16px;
+}
+
+.app-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.app-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.15s ease;
+}
+
+.app-card:hover {
+  border-color: var(--accent);
+}
+
+.app-card-link {
+  display: block;
+  padding: 18px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.app-card h2 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
 .excerpt {
   color: var(--text-muted);
   margin: 8px 0 0;

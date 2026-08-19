@@ -9,6 +9,14 @@ const OUT_POST_DIR = path.join(ROOT, 'p');
 const DATA_DIR = path.join(ROOT, 'data');
 const LAYOUT = fs.readFileSync(path.join(ROOT, 'templates', 'layout.html'), 'utf-8');
 
+const APPS = [
+  {
+    title: '2048',
+    description: '방향키(또는 스와이프)로 숫자 타일을 밀어서 합치는 퍼즐 게임. 점수판 포함.',
+    url: 'apps/2048/index.html',
+  },
+];
+
 function slugify(filename) {
   return filename.replace(/\.md$/, '');
 }
@@ -103,6 +111,24 @@ function main() {
     )
     .join('');
 
+  const appsHtml = APPS.map(
+    (a) => `
+    <li class="app-card">
+      <a class="app-card-link" href="${a.url}">
+        <h2>${a.title}</h2>
+        <p class="excerpt">${a.description}</p>
+      </a>
+    </li>`
+  ).join('');
+
+  const appsSection = APPS.length
+    ? `
+<section class="apps-section">
+  <h2 class="section-title">미니 웹앱</h2>
+  <ul class="app-list">${appsHtml}</ul>
+</section>`
+    : '';
+
   const indexContent = `
 <section class="list-controls">
   <input type="search" id="search-input" placeholder="검색어를 입력하세요..." aria-label="글 검색">
@@ -112,7 +138,8 @@ function main() {
   </div>
 </section>
 <ul class="post-list" id="post-list">${listItems}</ul>
-<p class="empty-state" id="empty-state" hidden>검색 결과가 없습니다.</p>`;
+<p class="empty-state" id="empty-state" hidden>검색 결과가 없습니다.</p>
+${appsSection}`;
 
   const indexPage = render('내 블로그', '마크다운으로 쓰는 블로그', '', indexContent);
   fs.writeFileSync(path.join(ROOT, 'index.html'), indexPage, 'utf-8');
