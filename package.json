@@ -1,0 +1,13 @@
+{
+  "name": "myblog",
+  "version": "1.0.0",
+  "description": "마크다운을 정적 블로그 웹사이트로 변환",
+  "private": true,
+  "scripts": {
+    "build": "node build.js"
+  },
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "marked": "^12.0.0"
+  }
+}

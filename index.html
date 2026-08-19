@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>내 블로그</title>
+<meta name="description" content="마크다운으로 쓰는 블로그">
+<link rel="stylesheet" href="assets/css/style.css">
+<script>
+(function () {
+  var saved = localStorage.getItem('theme');
+  var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="index.html">내 블로그</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크모드 토글">🌙</button>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="list-controls">
+  <input type="search" id="search-input" placeholder="검색어를 입력하세요..." aria-label="글 검색">
+  <div class="tag-filters" id="tag-filters">
+    <button class="tag-filter active" data-tag="">전체</button>
+    <button class="tag-filter" data-tag="CSS">CSS</button><button class="tag-filter" data-tag="개발">개발</button><button class="tag-filter" data-tag="웹">웹</button><button class="tag-filter" data-tag="일상">일상</button><button class="tag-filter" data-tag="회고">회고</button>
+  </div>
+</section>
+<ul class="post-list" id="post-list">
+    <li class="post-card" data-tags="개발,회고" data-title="오늘 배운것" data-excerpt="클로드 코드로 블로그를 만들면서 html, css, js가 각각 어떤 역할을 하는지 다시 한번 정리해봤다. html — 구조와 내용 글 제목, 날짜, 태그, 본문처럼 페이지에 &quot;무엇이 있는가&quot;를 나…">
+      <a class="post-card-link" href="p/today-i-learned.html">
+        <h2>오늘 배운것</h2>
+        <div class="post-meta">
+          <time>Wed Aug 19 2026 09:00:00 GMT+0900 (한국 표준시)</time>
+          <div class="tags"><span class="tag">개발</span> <span class="tag">회고</span></div>
+        </div>
+        <p class="excerpt">클로드 코드로 블로그를 만들면서 HTML, CSS, JS가 각각 어떤 역할을 하는지 다시 한번 정리해봤다. HTML — 구조와 내용 글 제목, 날짜, 태그, 본문처럼 페이지에 &quot;무엇이 있는가&quot;를 나…</p>
+      </a>
+    </li>
+    <li class="post-card" data-tags="일상,회고" data-title="블로그를 시작하며" data-excerpt="드디어 마크다운으로 글을 쓰고 정적 사이트로 변환하는 블로그를 만들었다. 왜 이렇게 만들었나 프레임워크 없이 순수 html/css/js 로만 구현했다. 글은 마크다운 파일로 작성하고, 빌드 스크립트가 알아서 html…">
+      <a class="post-card-link" href="p/hello-world.html">
+        <h2>블로그를 시작하며</h2>
+        <div class="post-meta">
+          <time>Wed Aug 19 2026 09:00:00 GMT+0900 (한국 표준시)</time>
+          <div class="tags"><span class="tag">일상</span> <span class="tag">회고</span></div>
+        </div>
+        <p class="excerpt">드디어 마크다운으로 글을 쓰고 정적 사이트로 변환하는 블로그를 만들었다. 왜 이렇게 만들었나 프레임워크 없이 순수 HTML/CSS/JS 로만 구현했다. 글은 마크다운 파일로 작성하고, 빌드 스크립트가 알아서 HTML…</p>
+      </a>
+    </li>
+    <li class="post-card" data-tags="개발,웹" data-title="정적 사이트가 프레임워크보다 나은 경우" data-excerpt="react나 vue 같은 프레임워크 없이 순수 html/css/js로 블로그를 만든 이유를 정리해본다. 장점 빌드 도구가 단순하다. 로딩 속도가 빠르다. 어디에 배포해도 잘 동작한다 (github pages, s3,…">
+      <a class="post-card-link" href="p/static-site-vs-framework.html">
+        <h2>정적 사이트가 프레임워크보다 나은 경우</h2>
+        <div class="post-meta">
+          <time>Sat Aug 15 2026 09:00:00 GMT+0900 (한국 표준시)</time>
+          <div class="tags"><span class="tag">개발</span> <span class="tag">웹</span></div>
+        </div>
+        <p class="excerpt">React나 Vue 같은 프레임워크 없이 순수 HTML/CSS/JS로 블로그를 만든 이유를 정리해본다. 장점 빌드 도구가 단순하다. 로딩 속도가 빠르다. 어디에 배포해도 잘 동작한다 (GitHub Pages, S3,…</p>
+      </a>
+    </li>
+    <li class="post-card" data-tags="개발,CSS" data-title="css 변수로 다크모드 쉽게 만들기" data-excerpt="다크모드는 생각보다 간단하게 구현할 수 있다. 핵심 아이디어 :root 에 색상을 css 변수로 정의하고, [data-theme=&quot;dark&quot;] 선택자에서 값만 덮어쓰면 된다. :root { --bg…">
+      <a class="post-card-link" href="p/dark-mode-tip.html">
+        <h2>CSS 변수로 다크모드 쉽게 만들기</h2>
+        <div class="post-meta">
+          <time>Mon Aug 10 2026 09:00:00 GMT+0900 (한국 표준시)</time>
+          <div class="tags"><span class="tag">개발</span> <span class="tag">CSS</span></div>
+        </div>
+        <p class="excerpt">다크모드는 생각보다 간단하게 구현할 수 있다. 핵심 아이디어 :root 에 색상을 CSS 변수로 정의하고, [data-theme=&quot;dark&quot;] 선택자에서 값만 덮어쓰면 된다. :root { --bg…</p>
+      </a>
+    </li></ul>
+<p class="empty-state" id="empty-state" hidden>검색 결과가 없습니다.</p>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 내 블로그</p>
+  </div>
+</footer>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

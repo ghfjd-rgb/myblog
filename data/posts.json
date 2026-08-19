@@ -1,0 +1,46 @@
+[
+  {
+    "slug": "today-i-learned",
+    "title": "오늘 배운것",
+    "date": "Wed Aug 19 2026 09:00:00 GMT+0900 (한국 표준시)",
+    "tags": [
+      "개발",
+      "회고"
+    ],
+    "excerpt": "클로드 코드로 블로그를 만들면서 HTML, CSS, JS가 각각 어떤 역할을 하는지 다시 한번 정리해봤다. HTML — 구조와 내용 글 제목, 날짜, 태그, 본문처럼 페이지에 &quot;무엇이 있는가&quot;를 나…",
+    "url": "p/today-i-learned.html"
+  },
+  {
+    "slug": "hello-world",
+    "title": "블로그를 시작하며",
+    "date": "Wed Aug 19 2026 09:00:00 GMT+0900 (한국 표준시)",
+    "tags": [
+      "일상",
+      "회고"
+    ],
+    "excerpt": "드디어 마크다운으로 글을 쓰고 정적 사이트로 변환하는 블로그를 만들었다. 왜 이렇게 만들었나 프레임워크 없이 순수 HTML/CSS/JS 로만 구현했다. 글은 마크다운 파일로 작성하고, 빌드 스크립트가 알아서 HTML…",
+    "url": "p/hello-world.html"
+  },
+  {
+    "slug": "static-site-vs-framework",
+    "title": "정적 사이트가 프레임워크보다 나은 경우",
+    "date": "Sat Aug 15 2026 09:00:00 GMT+0900 (한국 표준시)",
+    "tags": [
+      "개발",
+      "웹"
+    ],
+    "excerpt": "React나 Vue 같은 프레임워크 없이 순수 HTML/CSS/JS로 블로그를 만든 이유를 정리해본다. 장점 빌드 도구가 단순하다. 로딩 속도가 빠르다. 어디에 배포해도 잘 동작한다 (GitHub Pages, S3,…",
+    "url": "p/static-site-vs-framework.html"
+  },
+  {
+    "slug": "dark-mode-tip",
+    "title": "CSS 변수로 다크모드 쉽게 만들기",
+    "date": "Mon Aug 10 2026 09:00:00 GMT+0900 (한국 표준시)",
+    "tags": [
+      "개발",
+      "CSS"
+    ],
+    "excerpt": "다크모드는 생각보다 간단하게 구현할 수 있다. 핵심 아이디어 :root 에 색상을 CSS 변수로 정의하고, [data-theme=&quot;dark&quot;] 선택자에서 값만 덮어쓰면 된다. :root { --bg…",
+    "url": "p/dark-mode-tip.html"
+  }
+]

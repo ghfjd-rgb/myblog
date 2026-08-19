@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+<link rel="stylesheet" href="{{ASSET_PREFIX}}assets/css/style.css">
+<script>
+(function () {
+  var saved = localStorage.getItem('theme');
+  var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="{{ASSET_PREFIX}}index.html">내 블로그</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크모드 토글">🌙</button>
+  </div>
+</header>
+<main class="wrap">
+{{CONTENT}}
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 내 블로그</p>
+  </div>
+</footer>
+<script src="{{ASSET_PREFIX}}assets/js/main.js"></script>
+</body>
+</html>

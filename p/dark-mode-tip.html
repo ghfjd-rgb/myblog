@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSS 변수로 다크모드 쉽게 만들기</title>
+<meta name="description" content="다크모드는 생각보다 간단하게 구현할 수 있다. 핵심 아이디어 :root 에 색상을 CSS 변수로 정의하고, [data-theme=&quot;dark&quot;] 선택자에서 값만 덮어쓰면 된다. :root { --bg…">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>
+(function () {
+  var saved = localStorage.getItem('theme');
+  var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">내 블로그</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크모드 토글">🌙</button>
+  </div>
+</header>
+<main class="wrap">
+
+<article class="post-detail">
+  <h1>CSS 변수로 다크모드 쉽게 만들기</h1>
+  <div class="post-meta">
+    <time>Mon Aug 10 2026 09:00:00 GMT+0900 (한국 표준시)</time>
+    <div class="tags"><span class="tag">개발</span> <span class="tag">CSS</span></div>
+  </div>
+  <div class="post-body"><p>다크모드는 생각보다 간단하게 구현할 수 있다.</p>
+<h2>핵심 아이디어</h2>
+<p><code>:root</code>에 색상을 CSS 변수로 정의하고, <code>[data-theme=&quot;dark&quot;]</code> 선택자에서 값만 덮어쓰면 된다.</p>
+<pre><code class="language-css">:root {
+  --bg: #ffffff;
+  --text: #111;
+}
+[data-theme=&quot;dark&quot;] {
+  --bg: #16161a;
+  --text: #eaeaef;
+}
+</code></pre>
+<p>여기에 <code>localStorage</code>로 사용자 선택을 저장하면 새로고침해도 테마가 유지된다.</p>
+</div>
+  <p class="back-link"><a href="../index.html">← 목록으로</a></p>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 내 블로그</p>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

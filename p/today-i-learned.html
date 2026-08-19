@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오늘 배운것</title>
+<meta name="description" content="클로드 코드로 블로그를 만들면서 HTML, CSS, JS가 각각 어떤 역할을 하는지 다시 한번 정리해봤다. HTML — 구조와 내용 글 제목, 날짜, 태그, 본문처럼 페이지에 &quot;무엇이 있는가&quot;를 나…">
+<link rel="stylesheet" href="../assets/css/style.css">
+<script>
+(function () {
+  var saved = localStorage.getItem('theme');
+  var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', theme);
+})();
+</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="site-title" href="../index.html">내 블로그</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="다크모드 토글">🌙</button>
+  </div>
+</header>
+<main class="wrap">
+
+<article class="post-detail">
+  <h1>오늘 배운것</h1>
+  <div class="post-meta">
+    <time>Wed Aug 19 2026 09:00:00 GMT+0900 (한국 표준시)</time>
+    <div class="tags"><span class="tag">개발</span> <span class="tag">회고</span></div>
+  </div>
+  <div class="post-body"><p>클로드 코드로 블로그를 만들면서 HTML, CSS, JS가 각각 어떤 역할을 하는지 다시 한번 정리해봤다.</p>
+<h2>HTML — 구조와 내용</h2>
+<p>글 제목, 날짜, 태그, 본문처럼 페이지에 &quot;무엇이 있는가&quot;를 나타낸다. <code>&lt;article&gt;</code>, <code>&lt;h1&gt;</code>, <code>&lt;time&gt;</code> 같은 태그로 내용의 의미를 표현하고, 브라우저와 검색엔진이 이 구조를 읽고 이해한다.</p>
+<h2>CSS — 생김새</h2>
+<p>같은 HTML이라도 CSS에 따라 완전히 다르게 보인다. 이번 블로그에서는</p>
+<ul>
+<li>CSS 변수(<code>--bg</code>, <code>--text</code> 등)로 라이트/다크 팔레트를 나눠 관리하고</li>
+<li>미디어 쿼리로 모바일 화면에서 레이아웃이 자연스럽게 바뀌도록 했다.</li>
+</ul>
+<p>디자인을 바꾸고 싶을 때 HTML은 그대로 두고 CSS만 고치면 된다는 걸 다시 느꼈다.</p>
+<h2>JS — 동작과 상호작용</h2>
+<p>정적인 페이지에 &quot;움직임&quot;을 더하는 역할이다.</p>
+<ul>
+<li>검색창에 입력할 때마다 목록을 실시간으로 필터링</li>
+<li>태그 버튼 클릭 시 해당 태그의 글만 보여주기</li>
+<li>다크모드 토글 버튼을 누르면 테마를 바꾸고 <code>localStorage</code>에 저장해서 새로고침해도 유지</li>
+</ul>
+<h2>정리</h2>
+<blockquote>
+<p>HTML은 뼈대, CSS는 옷, JS는 움직임이다.</p>
+</blockquote>
+<p>세 가지 역할이 분리되어 있어서 프레임워크 없이도 각자 맡은 부분만 수정하면 충분히 관리하기 쉬운 사이트를 만들 수 있었다.</p>
+</div>
+  <p class="back-link"><a href="../index.html">← 목록으로</a></p>
+</article>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <p>&copy; 2026 내 블로그</p>
+  </div>
+</footer>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
